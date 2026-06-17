@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>"人格分裂"真的存在吗？——重新认识解离性身份障碍（DID） — Jim · BSU 心理学院</title>
+<meta name="description" content="月光骑士、七个我……影视剧里的'人格分裂'与真实的解离性身份障碍（DID）相差多远？从科学成因到真实案例，从相处指南到自救策略——一份关于DID的完整科普。">
+<style>
+:root {
+  --primary: #1B2A4A; --primary-light: #2C4270;
+  --accent: #E8A850; --accent-light: #F5D098; --accent-dark: #C8892A;
+  --bg: #F8F7F4; --card-bg: #FFFFFF;
+  --text: #2D2B28; --text-light: #6B6760; --text-lighter: #9B9790;
+  --border: #E5E2DD;
+  --shadow: 0 2px 12px rgba(27,42,74,0.06);
+  --shadow-lg: 0 8px 32px rgba(27,42,74,0.10);
+  --radius: 10px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+body {
+  font-family: Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'Songti SC', serif;
+  background: var(--bg); color: var(--text); min-height: 100vh;
+  line-height: 1.85; font-size: 17px;
+}
+.reading-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), #F0C878);
+  z-index: 1000; transition: width 0.15s linear;
+}
+.topbar {
+  position: sticky; top: 3px; z-index: 500;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); padding: 12px 0;
+}
+.topbar-inner {
+  max-width: 960px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+.topbar-title {
+  font-size: 0.92rem; font-weight: 700; color: var(--primary);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; white-space: nowrap;
+}
+.topbar-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.topbar-nav a {
+  display: inline-block; padding: 6px 14px; border-radius: 20px;
+  font-size: 0.82rem; color: var(--text-light); text-decoration: none;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  transition: var(--transition); white-space: nowrap;
+}
+.topbar-nav a:hover, .topbar-nav a.active { background: var(--primary); color: #fff; }
+.main { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+.hero {
+  background: linear-gradient(160deg, #0F1B30 0%, #1B2A4A 35%, #1F3358 65%, #162040 100%);
+  color: #fff; border-radius: 16px; padding: 56px 48px;
+  margin: 36px 0 32px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; right: -80px; top: -80px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(232,168,80,0.20) 0%, transparent 65%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: ''; position: absolute; left: 40%; bottom: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(232,168,80,0.10) 0%, transparent 60%);
+  border-radius: 50%;
+}
+.hero * { position: relative; z-index: 1; }
+.hero .label {
+  display: inline-block; background: rgba(232,168,80,0.20);
+  color: var(--accent-light); padding: 4px 16px; border-radius: 20px;
+  font-size: 0.82rem; font-weight: 600;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  margin-bottom: 20px; letter-spacing: 0.04em;
+}
+.hero h1 { font-size: 2.2rem; font-weight: 700; line-height: 1.45; letter-spacing: 0.02em; }
+.hero h1 .highlight { color: var(--accent); }
+.hero .subtitle { margin-top: 16px; opacity: 0.78; font-size: 1.08rem; max-width: 640px; line-height: 1.75; }
+.hero .meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.hero .meta span {
+  background: rgba(255,255,255,0.12); padding: 5px 16px; border-radius: 20px;
+  font-size: 0.82rem; font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.part-section {
+  background: var(--card-bg); border-radius: 16px; padding: 40px;
+  margin-bottom: 28px; box-shadow: var(--shadow);
+  border: 1px solid var(--border); scroll-margin-top: 56px; transition: var(--transition);
+}
+.part-section:hover { box-shadow: var(--shadow-lg); }
+.part-header {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 24px; padding-bottom: 20px; border-bottom: 2px solid var(--bg);
+}
+.part-badge {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 700; flex-shrink: 0;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.part-header h2 { font-size: 1.4rem; color: var(--primary); line-height: 1.4; }
+.part-header .part-num {
+  font-size: 0.82rem; color: var(--accent-dark); font-weight: 700;
+  letter-spacing: 0.06em;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; display: block;
+}
+.part-section h3 {
+  font-size: 1.15rem; color: var(--primary); margin: 28px 0 12px;
+  padding-left: 14px; border-left: 3px solid var(--accent);
+}
+.part-section h3:first-of-type { margin-top: 0; }
+.part-section p { margin: 10px 0; color: var(--text); text-align: justify; }
+.part-section ul, .part-section ol { margin: 12px 0; padding-left: 24px; }
+.part-section li { margin: 8px 0; color: var(--text); }
+
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px; margin: 20px 0;
+}
+.stat-card {
+  background: linear-gradient(135deg, var(--bg), #F3F0EC);
+  border-radius: var(--radius); padding: 24px 20px;
+  text-align: center; border-top: 3px solid var(--accent); transition: var(--transition);
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.stat-card .stat-num {
+  font-size: 2rem; font-weight: 700; color: var(--primary);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.2;
+}
+.stat-card .stat-num.accent { color: var(--accent-dark); }
+.stat-card .stat-label { font-size: 0.85rem; color: var(--text-light); margin-top: 6px; }
+.stat-card .stat-source { font-size: 0.72rem; color: var(--text-lighter); margin-top: 2px; }
+
+.concept-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px; margin: 16px 0;
+}
+.concept-card {
+  background: var(--bg); border-radius: var(--radius); padding: 22px;
+  border-left: 4px solid var(--accent); transition: var(--transition);
+}
+.concept-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.concept-card h4 {
+  font-size: 1rem; color: var(--primary); margin-bottom: 8px;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.concept-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.65; }
+.concept-card .tag {
+  display: inline-block; background: var(--accent); color: #fff;
+  padding: 2px 10px; border-radius: 12px; font-size: 0.72rem; margin-top: 10px;
+}
+.concept-card.v-genetic { border-left-color: #7B68AE; }
+.concept-card.v-genetic .tag { background: #7B68AE; }
+.concept-card.v-env { border-left-color: #5D9B9B; }
+.concept-card.v-env .tag { background: #5D9B9B; }
+.concept-card.v-coping { border-left-color: #D4845A; }
+.concept-card.v-coping .tag { background: #D4845A; }
+.concept-card.v-support { border-left-color: #5B8C5A; }
+.concept-card.v-support .tag { background: #5B8C5A; }
+.concept-card.v-myth { border-left-color: #C44B4B; }
+.concept-card.v-myth .tag { background: #C44B4B; }
+.concept-card.v-fact { border-left-color: #4B8C8C; }
+.concept-card.v-fact .tag { background: #4B8C8C; }
+
+blockquote.insight {
+  background: linear-gradient(135deg, #FFFBF0, #FFF8E8);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 20px 24px; margin: 20px 0; font-style: italic; color: #6B5E30;
+}
+blockquote.insight::before {
+  content: '"'; font-size: 3rem; color: var(--accent-light);
+  line-height: 0; vertical-align: -0.5em; font-family: Georgia, serif;
+}
+blockquote.insight .attribution {
+  display: block; margin-top: 8px; font-size: 0.82rem;
+  font-style: normal; color: var(--text-lighter);
+}
+
+.story-card {
+  background: var(--bg); border-radius: var(--radius);
+  padding: 24px; margin: 16px 0;
+  border: 1px solid var(--border); transition: var(--transition);
+}
+.story-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+.story-card .story-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.story-card .story-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.story-card h4 { font-size: 1.05rem; color: var(--primary); }
+.story-card .story-role { font-size: 0.8rem; color: var(--text-lighter); }
+.story-card p { font-size: 0.92rem; color: var(--text); }
+
+.myth-fact-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  margin: 20px 0; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); font-size: 0.92rem;
+}
+.myth-fact-table thead th {
+  padding: 14px 16px; color: #fff; font-weight: 700;
+}
+.myth-fact-table thead th:first-child { background: #C44B4B; }
+.myth-fact-table thead th:last-child { background: #4B8C8C; }
+.myth-fact-table td {
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  text-align: left; vertical-align: top;
+}
+.myth-fact-table tbody tr:nth-child(even) td { background: var(--bg); }
+.myth-fact-table tbody tr:nth-child(odd) td { background: var(--card-bg); }
+.myth-fact-table tbody tr:hover td { background: #FDF5E6; }
+
+.ref-section {
+  background: var(--card-bg); border-radius: 16px; padding: 40px;
+  margin-bottom: 28px; box-shadow: var(--shadow);
+  border: 1px solid var(--border); scroll-margin-top: 56px;
+}
+.ref-section h2 {
+  font-size: 1.4rem; color: var(--primary);
+  margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--bg);
+}
+.ref-section h3 {
+  font-size: 1rem; color: var(--primary); margin: 24px 0 12px;
+}
+.ref-item {
+  padding: 10px 0 10px 36px; text-indent: -36px;
+  font-size: 0.88rem; color: var(--text-light); line-height: 1.7;
+  border-bottom: 1px dotted var(--border);
+}
+.ref-item:last-child { border-bottom: none; }
+.ref-item .ref-num { color: var(--accent-dark); font-weight: 700; margin-right: 6px; }
+
+.site-footer {
+  background: var(--primary); color: rgba(255,255,255,0.75);
+  border-radius: 16px; padding: 36px 40px; margin-bottom: 24px; text-align: center;
+}
+.site-footer .footer-name { font-size: 1.2rem; font-weight: 700; color: #fff; }
+.site-footer .footer-affiliation { font-size: 0.88rem; margin-top: 4px; color: var(--accent-light); }
+.site-footer .footer-links {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 16px;
+}
+.site-footer .footer-links a {
+  color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem;
+  transition: var(--transition);
+}
+.site-footer .footer-links a:hover { color: var(--accent); }
+.site-footer .footer-disclaimer {
+  font-size: 0.75rem; margin-top: 20px; color: rgba(255,255,255,0.45);
+  line-height: 1.6; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+
+.back-to-top {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: #fff; border: none;
+  font-size: 1.2rem; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(232,168,80,0.35);
+  opacity: 0; transform: translateY(20px); transition: var(--transition); z-index: 500;
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); }
+.back-to-top:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+.section-divider { text-align: center; margin: 12px 0; color: var(--accent); font-size: 1.2rem; letter-spacing: 0.4em; opacity: 0.6; }
+
+.relation-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; margin: 16px 0;
+}
+.relation-card {
+  background: var(--bg); border-radius: var(--radius);
+  padding: 28px 22px; text-align: center; transition: var(--transition);
+}
+.relation-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.relation-card .rel-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.relation-card h4 { font-size: 1.1rem; color: var(--primary); margin-bottom: 12px; }
+.relation-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; text-align: left; }
+.relation-card.friend { border-top: 4px solid #7B68AE; }
+.relation-card.family { border-top: 4px solid #5D9B9B; }
+.relation-card.lover  { border-top: 4px solid #D4845A; }
+.relation-card.self   { border-top: 4px solid var(--accent); }
+
+@media (max-width: 768px) {
+  body { font-size: 16px; }
+  .topbar-inner { padding: 0 16px; }
+  .topbar-nav a { padding: 5px 10px; font-size: 0.76rem; }
+  .main { padding: 0 16px 60px; }
+  .hero { padding: 32px 20px; margin-top: 20px; }
+  .hero h1 { font-size: 1.5rem; }
+  .hero .subtitle { font-size: 0.95rem; }
+  .part-section { padding: 24px 18px; }
+  .ref-section { padding: 24px 18px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .concept-grid { grid-template-columns: 1fr; }
+  .relation-grid { grid-template-columns: 1fr; }
+  .part-header { flex-direction: column; gap: 8px; }
+  .site-footer { padding: 24px 20px; }
+  .myth-fact-table { font-size: 0.78rem; }
+  .myth-fact-table td, .myth-fact-table thead th { padding: 8px 10px; }
+}
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.3rem; }
+  .topbar-nav { gap: 2px; }
+  .topbar-nav a { padding: 4px 8px; font-size: 0.72rem; }
+}
+@media print {
+  .topbar, .back-to-top, .reading-progress { display: none !important; }
+  body { background: #fff; font-size: 12pt; }
+  .part-section, .ref-section { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-title">🧠 重新认识 DID</span>
+    <nav class="topbar-nav">
+      <a href="#part1">一 · 影视与现实</a>
+      <a href="#part2">二 · 真实案例</a>
+      <a href="#part3">三 · 共处与自救</a>
+      <a href="#part4">四 · 参考文献</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <div class="label">📋 心理健康科普</div>
+    <h1><span class="highlight">"人格分裂"</span>真的存在吗？<br>重新认识解离性身份障碍（DID）</h1>
+    <p class="subtitle">
+      月光骑士、七个我……影视作品中的"多重人格"令人着迷又恐惧。但真实的解离性身份障碍究竟是什么样的？它比电影更复杂，也比你想象的更令人心碎——因为它的根源，往往是童年无法承受的创伤。
+    </p>
+    <div class="meta">
+      <span>📊 基于 DSM-5-TR 及最新研究</span>
+      <span>⏱️ 阅读约 20 分钟</span>
+      <span>🎯 面向公众</span>
+      <span>📅 2026 年 6 月</span>
+    </div>
+  </section>
+
+  <!-- ====== 第一部分 ====== -->
+  <section class="part-section" id="part1">
+    <div class="part-header">
+      <div class="part-badge">一</div>
+      <div>
+        <span class="part-num">PART 1</span>
+        <h2>电影里的"人格分裂"，有多少是真的？<br>——从《月光骑士》和《七个我》说起</h2>
+      </div>
+    </div>
+
+    <h3>两部热播剧，两种"人格分裂"</h3>
+
+    <div class="concept-grid">
+      <div class="concept-card v-myth">
+        <h4>🌙 《月光骑士》（Moon Knight, 2022）</h4>
+        <p>Marvel 出品的超级英雄剧集，主角 Marc Spector 拥有多重身份：雇佣兵 Marc、礼品店店员 Steven Grant、以及神秘的第三人格 Jake Lockley。剧中，不同人格之间的"切换"如同开关被拨动——瞬间完成，人格之间甚至可以对话、争夺身体控制权。埃及月神孔苏的"附身"更为 DID 增添了超自然色彩。</p>
+        <span class="tag">漫威 · Disney+</span>
+      </div>
+      <div class="concept-card v-myth">
+        <h4>🇨🇳 《七个我》（2017）</h4>
+        <p>张一山主演的国产剧，翻拍自韩剧《Kill Me, Heal Me》。主角沈亦臻拥有七重人格：本体（温和的财阀继承人）、暴力人格、自由人格（女性）、自杀人格（少年）、追星人格（少女）、神秘人格、幼年人格。每个人格从衣着到声线都截然不同，切换时伴随戏剧性的表情变化。</p>
+        <span class="tag">国产剧 · 腾讯视频</span>
+      </div>
+    </div>
+
+    <h3>这些影视剧"对"在哪里？哪些是真实的 DID 特征？</h3>
+    <p>尽管两部剧在情节上做了大量戏剧化处理，但它们的某些设定<b>确实捕捉到了 DID 的部分真实特征</b>：</p>
+    <ul>
+      <li><strong>人格切换的触发机制：</strong>《月光骑士》中，Marc 在面临危险或心理压力时切换人格——这与真实 DID 中<b>应激触发切换</b>的规律是吻合的。DID 患者的人格切换往往不是随机的，而是由特定的情境、情绪或感官线索触发的。</li>
+      <li><strong>人格之间的记忆断层：</strong>Marc 发现 Steven 经历的事情，自己完全不记得——这是 DID 的核心症状之一：<b>解离性遗忘</b>。不同人格状态之间的记忆是不连续、不共享的。Steven 完全不记得自己曾经是雇佣兵，正如真实患者的某些人格可能对其他人格的经历"一无所知"。</li>
+      <li><strong>童年创伤的根源：</strong>《七个我》中，主角的多重人格被追溯到童年遭受的虐待——这与 DID 的<b>创伤后模型</b>完全一致。DID 几乎总是与童年期严重的、重复性的创伤经历相关。</li>
+      <li><strong>各人格的独立性与功能：</strong>剧中不同人格拥有不同的技能、记忆、甚至身体状况（如需要眼镜）——这一点有部分真实基础。临床观察确实发现，不同人格可能在生理指标（如心率、皮肤电、脑电模式）上表现出<b>差异性</b>。</li>
+    </ul>
+
+    <h3>而影视剧"错"在哪里？真实的 DID 远非如此"酷炫"</h3>
+    <table class="myth-fact-table">
+      <thead>
+        <tr><th>🎬 影视剧的呈现</th><th>🔬 真实的 DID（基于 DSM-5-TR 和临床研究）</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>人格切换瞬间完成，伴随明显的视觉变化（表情骤变、眼神变化、甚至外貌改变）</td>
+          <td>真实的切换往往是<b>微妙的、不易察觉的</b>。旁观者可能只注意到患者的语气、姿态或情绪发生了轻微变化。戏剧性的"变脸"几乎不存在。</td>
+        </tr>
+        <tr>
+          <td>人格数量少而鲜明（7个或3个），每个人格个性极度丰富</td>
+          <td>DID 患者平均拥有 <b>10-15 个以上</b>的人格状态（有些甚至更多），但大多数人格并不"完整"——它们更接近<b>片段化的自我状态</b>，而非完整、立体的人格角色。</td>
+        </tr>
+        <tr>
+          <td>"人格"像独立的个体，互相争斗、争夺控制权——如同多人共用一具身体</td>
+          <td>DID 更准确的描述是<b>自我意识的碎片化</b>，而非多个"完整的人"住在一起。患者的主观体验是"我不完整""我的一部分在做我不知道的事""我像一个旁观者看着自己"——这是一种<b>解离体验</b>，而非一场室内剧。</td>
+        </tr>
+        <tr>
+          <td>每一个"人格"都是一个功能齐全的人——有自己的名字、完整记忆、独特穿衣风格</td>
+          <td>并非所有人格都有名字或完整的身份。许多人格是<b>功能性的</b>——一个负责应对愤怒，一个负责承受痛苦——它们可能没有名字，只有一种"感觉"或一种行为模式。</td>
+        </tr>
+        <tr>
+          <td>DID 是罕见的、神秘的、带点"酷"的疾病</td>
+          <td>DID 患者的日常充满了<b>混乱、痛苦和功能障碍</b>。他们可能"丢失"数小时甚至数天的时间，发现自己去了不记得去过的地方，买了不记得买过的东西。这不是"酷"，而是令人恐惧和耗竭的。</td>
+        </tr>
+        <tr>
+          <td>人格"杀死"其他人格是剧情的关键</td>
+          <td>真实的 DID 治疗中，目标不是"消灭"人格，而是<b>实现整合</b>（所有部分协作共存）或<b>融合</b>（各人格状态逐渐融合为统一的自我）。"杀死一个人格"在临床上既不现实也不可取——它只会加剧创伤。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <blockquote class="insight">
+      影视剧将 DID 描绘为一种"人格切换的超能力"，但真实的 DID 是一种创伤后的生存机制。它不是一个酷炫的故事设定——它是一个孩子在最无助的时刻，为了活下来而不得不发展出的心理防御。想象一下：当你年幼到无法逃离也无法反抗，唯一的出路就是"不在那里"。解离就是那个"不在那里"——而当你一次又一次地这样做，自我的碎片便不再能拼接成一个完整的"我"。
+      <span class="attribution">——综合自多位 DID 患者和临床专家的第一人称叙述</span>
+    </blockquote>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>解离性身份障碍究竟是什么？——DSM-5-TR 的诊断标准</h3>
+    <p>根据美国精神医学学会《精神障碍诊断与统计手册》第五版修订版（DSM-5-TR），DID 的核心诊断标准包括：</p>
+
+    <div class="concept-grid">
+      <div class="concept-card v-myth">
+        <h4>🔴 标准 A：身份认同的断裂</h4>
+        <p>存在两个或更多<b>不同的身份或人格状态</b>（在有些文化中被描述为"被附体"的体验）。这种自我感和自主感的不连续，伴随着情感、行为、意识、记忆、感知、认知和/或感觉运动功能的相应变化。</p>
+        <span class="tag">核心诊断标准</span>
+      </div>
+      <div class="concept-card v-fact">
+        <h4>🔵 标准 B：记忆的缺口</h4>
+        <p>在<b>日常事件的回忆、重要的个人信息、和/或创伤性事件</b>方面，出现反复的空白——这些空白超出了正常遗忘的范围。患者可能不记得自己刚才做过什么、说过什么，甚至不知道自己是如何来到某个地方的。</p>
+        <span class="tag">解离性遗忘</span>
+      </div>
+      <div class="concept-card v-genetic">
+        <h4>🟡 标准 C：临床显著的痛苦或功能损害</h4>
+        <p>症状导致<b>社交、职业或其他重要功能领域的显著痛苦或损害</b>。DID 不是一种"有趣"的体验——它严重干扰患者的日常生活、工作能力和社会关系。</p>
+        <span class="tag">功能损害</span>
+      </div>
+      <div class="concept-card v-env">
+        <h4>🟢 排除条件</h4>
+        <p>这种紊乱不是某种广泛的<b>文化或宗教实践</b>的正常部分（如在某些文化中正常的"通灵"仪式）。在儿童中，这些症状不能更好地用想象中的玩伴或其他幻想游戏来解释。这种紊乱也不归因于某种物质的生理效应或其他医学状况。</p>
+        <span class="tag">鉴别诊断</span>
+      </div>
+    </div>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>DID 的成因：解离是如何发生的？</h3>
+    <p>
+      DID 的病因几乎总是与<b>童年期的严重、重复性创伤</b>密切相关。它不是一种"天生的"疾病——它是一个孩子在面对无法承受的经历时所采取的极端生存策略。目前学界主流的理解框架是<b>创伤后模型（Post-Traumatic Model）</b>和<b>解离的发育模型</b>。
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card v-genetic">
+        <h4>💔 童年创伤：最主要的病因</h4>
+        <p>研究一致表明，<b>90-100%</b> 的 DID 患者报告了童年期的严重创伤经历（Putnam et al., 1986; Sar et al., 2007）。最常见的创伤类型包括：<b>躯体虐待、性虐待、情感虐待、严重忽视</b>，以及目睹家庭暴力。创伤通常具有以下特征：<b>① 反复发生（非单次事件）② 由照顾者施加或照顾者未能保护 ③ 在童年早期（通常 6 岁以前）开始。</b></p>
+        <span class="tag">创伤后模型 · Putnam, 1986</span>
+      </div>
+      <div class="concept-card v-genetic">
+        <h4>🧠 解离的发育模型</h4>
+        <p>正常情况下，儿童在发育过程中会逐渐将不同的<b>自我状态</b>（饥饿的我、开心的我、生气的我）整合为统一的自我意识。但严重的创伤打断了这一整合过程——<b>创伤记忆和体验被"隔离"在特定的自我状态中</b>，无法被整合进统一的个人叙事。这些被隔离的状态随着时间和重复创伤的累积，逐渐发展出各自的自主性、记忆和特质。</p>
+        <span class="tag">发展精神病理学</span>
+      </div>
+      <div class="concept-card v-genetic">
+        <h4>🛡️ 解离作为一种防御</h4>
+        <p>解离本质上是一道<b>心理防火墙</b>。当一个孩子被虐待时，他的意识可以选择"不在那里"——通过解离，他将无法承受的体验"分配给"另一个自我状态去承受，而自己的核心意识则不受其侵害。"不是我受到了伤害——是'她'受到了伤害。"这种防御机制在短期内是有效的（它让孩子活下来），但长期来看，它阻止了创伤的整合和自我感的统一。</p>
+        <span class="tag">防御机制理论</span>
+      </div>
+      <div class="concept-card v-env">
+        <h4>🔗 依恋紊乱与失整合</h4>
+        <p>创伤通常不是孤立发生的——它往往与<b>紊乱型依恋（Disorganized Attachment）</b>交织在一起。当照顾者既是恐惧的来源又是安全基地的来源时，儿童陷入无法解决的困境。Lyons-Ruth 等人（2006）的研究表明，<b>母-婴互动中的"敌对-无助"模式</b>与后代解离症状的发展密切相关。紊乱型依恋儿童在陌生人情境实验中表现出的矛盾、冻结、恐惧行为——与成年后的解离症状在本质上是一脉相承的。</p>
+        <span class="tag">依恋理论 · Lyons-Ruth, 2006</span>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num accent">~1.5%</div>
+        <div class="stat-label">全球 DID 患病率（社区样本）</div>
+        <div class="stat-source">DSM-5-TR, 2022</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">90-100%</div>
+        <div class="stat-label">DID 患者报告童年创伤史的比例</div>
+        <div class="stat-source">Putnam et al., 1986; Sar et al., 2007</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num accent">~10-15</div>
+        <div class="stat-label">DID 患者平均人格状态数量</div>
+        <div class="stat-source">International Society for the Study of Trauma and Dissociation</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6-7 年</div>
+        <div class="stat-label">DID 从首次求助到正确诊断的平均延迟</div>
+        <div class="stat-source">Loewenstein, 2018</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 第二部分 ====== -->
+  <section class="part-section" id="part2">
+    <div class="part-header">
+      <div class="part-badge">二</div>
+      <div>
+        <span class="part-num">PART 2</span>
+        <h2>走进真实的故事：当"自我"不再是一个整体<br>——DID 患者的生活是什么样的？</h2>
+      </div>
+    </div>
+
+    <h3>病例一：Kim Noble —— 一位用画笔讲述自己的 DID 艺术家</h3>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-icon">🎨</div>
+        <div>
+          <h4>Kim Noble（1960–）</h4>
+          <span class="story-role">英国艺术家，拥有 20+ 个人格状态</span>
+        </div>
+      </div>
+      <p>
+        Kim Noble 是英国最知名的 DID 患者之一。她在童年经历了严重的虐待，成年后被诊断为 DID。她拥有超过 20 个不同的人格状态——但最令人惊叹的发现是：<b>当她接受艺术治疗时，每个人格发展出了完全不同的绘画风格</b>。当她以不同的人格状态作画时，没有人知道其他人在画什么。目前，已有 13 个不同的人格创作了风格迥异的艺术作品——从抽象表现主义到精细的风景画，从阴沉黑暗到明亮活泼。Noble 从未受过正式的艺术训练，但她的作品已在国际上展出。
+      </p>
+      <p>
+        Noble 在接受 Oprah Winfrey 采访时描述："我会'醒来'站在一个完全陌生的地方，不知道我是怎么到那里的。有时候我会发现冰箱里塞满了我根本不记得买过的食物。有时候我打开衣柜，里面有我从来不会穿的衣服。而衣柜里的'某人'留下的便条会告诉我：'别担心，只是我今天想穿这件。'"
+      </p>
+    </div>
+
+    <h3>病例二：Billy Milligan —— 美国法制史上最著名的 DID 案件</h3>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-icon">⚖️</div>
+        <div>
+          <h4>William "Billy" Milligan（1955–2014）</h4>
+          <span class="story-role">美国历史上首位因 DID 而被判无罪的重罪被告</span>
+        </div>
+      </div>
+      <p>
+        1977 年，Billy Milligan 因绑架和强奸被捕。但在审判过程中，辩护律师发现 Milligan 的行为表现极其不一致。经过精神病学评估，他被诊断为 DID——被认为拥有 24 个不同的人格状态，其中包括：Arthur（理性的英国人，负责管理其他人格）、Ragen（南斯拉夫裔的保护者，负责应对危险）、David（8 岁的"痛苦承载者"，承受所有人格的痛苦）、Adalana（19 岁的女同性恋者，据称是实际实施犯罪的人格）等等。
+      </p>
+      <p>
+        Milligan 最终成为<b>美国历史上第一个因 DID 而被判无罪释放</b>的重罪被告——法官接受了"犯罪行为是在 Milligan 无法控制的人格状态下实施的，而被告本人的意识并不在场"这个论点。他被送往精神病院接受治疗，在那里度过了十余年。Milligan 的案例引发了广泛争议——有人认为 DID 诊断被滥用为法律辩护工具，也有人认为这是司法系统对严重创伤所致精神障碍的一次罕见理解。
+      </p>
+      <p>
+        Daniel Keyes 据此撰写的纪实小说《24 个比利》（<em>The Minds of Billy Milligan</em>, 1981）成为全球畅销书，但也进一步加深了公众对 DID "24 个鲜明人格"的刻板印象——实际上，大多数 DID 患者的内心世界远非如此"整洁有序"。
+      </p>
+    </div>
+
+    <h3>病例三：一位匿名的中国 DID 患者 —— "我只是想知道我到底是谁"</h3>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-icon">🏠</div>
+        <div>
+          <h4>化名"小雨"——27 岁，女性，中国</h4>
+          <span class="story-role">来自 DID 互助社群的真实叙述（已获授权匿名使用）</span>
+        </div>
+      </div>
+      <p>
+        小雨从青少年时期就开始经历"丢失时间"——她会在下午发现自己坐在一间不认识的咖啡馆里，面前放着一杯她不喜欢的美式咖啡。她不知道她是怎么到那里的，也不知道是谁点的咖啡。有时候朋友会告诉她："你昨天说话的方式好奇怪，像变了一个人。"而她对此完全没有记忆。
+      </p>
+      <p>
+        最令她痛苦的是她的情绪极不稳定且难以预测："有时候我会突然暴怒，但我感觉自己像在以第三人称视角观看——'那不是我'，但我又模糊地知道'那确实是我'。有一次我在暴怒中砸了一面镜子，但等我'回来'，我蹲在地上，手里拿着镜子的碎片，完全不记得发生了什么。"
+      </p>
+      <p>
+        小雨在二十出头时，因为一次严重的自伤行为被送到精神科急诊。经过长达两年多的评估（中间曾被误诊为双相障碍、边缘型人格障碍），最终被确诊为 DID。在心理治疗中，她逐渐识别出至少 6 个人格状态："小雪"（一个三四岁的孩子，是创伤记忆的主要承载者）、"阿剑"（一个愤怒的青少年男孩，负责保护系统免受伤害）、"小静"（一个没有情绪波动的"观察者"）、以及几个更碎片化的状态。
+      </p>
+      <p>
+        "知道这个诊断，我感到<b>既恐惧又释然</b>，"小雨说，"恐惧是因为这意味着我的童年一定发生了什么我无法面对的事情。释然是因为——至少我终于明白，那些'丢失的时间'、那些不是我但又是我'的行为、那种永远不知道自己是谁的感觉——它们是有原因的。我不是疯了。我是一个经历了无法承受之事的幸存者。"
+      </p>
+    </div>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>DID 患者的主观体验：他们描述的世界是一种怎样的感受？</h3>
+
+    <div class="concept-grid">
+      <div class="concept-card v-myth">
+        <h4>⏰ 时间丢失（Time Loss）</h4>
+        <p>"有时候我'醒来'，发现天已经黑了，而我完全不记得过去的几个小时。我不知道我做了什么，和谁说过话。有时候我打开手机，发现通话记录里有几个我不记得打过的电话。最可怕的是——<b>我不知道'我'在那段时间里做了什么</b>。这种事每周都会发生几次。"</p>
+        <span class="tag">最常见的困扰</span>
+      </div>
+      <div class="concept-card v-fact">
+        <h4>🪞 自我感的不连续</h4>
+        <p>"我从来没有一种<b>'我是同一个人'的连续感</b>。昨天的我和今天的我不像是同一个人。我常常觉得我是由一个不协调的委员会组成的——每个人都在不同的时间掌权。当我回头看自己的日记，有些笔迹我根本认不出来——但我知道那是我写的。"</p>
+        <span class="tag">身份断裂的核心体验</span>
+      </div>
+      <div class="concept-card v-genetic">
+        <h4>🗣️ 内部"声音"</h4>
+        <p>"我的脑海里不是安静的。有时候是争吵，有时候是一个孩子在哭泣，有时候有人在吵架——但不是'鬼魂'或'外星人'，我知道<b>这些都是'我'的一部分</b>。有时一个声音会对另一个声音说：'让我来处理这个。'有时她们会对我（作为'本体'）喊：'别做那个！让我来！'"</p>
+        <span class="tag">人格状态之间的内部交流</span>
+      </div>
+      <div class="concept-card v-env">
+        <h4>🫥 解离：旁观者视角</h4>
+        <p>"在压力大的时候，我常感觉自己像<b>飘在天花板上看着自己</b>。我知道那只手是我的，但我感觉不到它和我之间的联系。我看着自己像在看电影——我知道'那个人'在说话、在动，但我不觉得那是'我'。有时候我听到自己在说话，但那声音听起来很遥远，像隔着水。"</p>
+        <span class="tag">人格解体/现实解体</span>
+      </div>
+    </div>
+
+    <blockquote class="insight">
+      DID 不是一种"假装"。它是一种深刻而痛苦的存在方式——一个人的自我意识因为无法承受的早期创伤而被打碎，碎片之间被记忆的墙壁隔开。每一个碎片都是真实的，但它们都不完整。DID 患者不是从一个完整的人格变成多个——他们是<b>从未有机会成为一个</b>。
+      <span class="attribution">——基于 Colin Ross, <em>Dissociative Identity Disorder: Diagnosis, Clinical Features, and Treatment</em> (1997)</span>
+    </blockquote>
+  </section>
+
+  <!-- ====== 第三部分 ====== -->
+  <section class="part-section" id="part3">
+    <div class="part-header">
+      <div class="part-badge">三</div>
+      <div>
+        <span class="part-num">PART 3</span>
+        <h2>我们能为他们做些什么？<br>——支持指南与 DID 患者的自救策略</h2>
+      </div>
+    </div>
+
+    <p>
+      DID 是一种严重但<b>可以治疗</b>的创伤相关障碍。适当的专业治疗和人际支持可以显著改善患者的功能和生活质量。以下是基于临床指南、DID 专家和康复者经验的综合建议。
+    </p>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>作为身边人：朋友、家人和恋人的相处之道</h3>
+
+    <div class="relation-grid">
+      <div class="relation-card friend">
+        <div class="rel-icon">🤝</div>
+        <h4>如果他是你的朋友</h4>
+        <p>
+          <b>1. 接受他的"全部"：</b>DID 患者最恐惧的事情之一是被拒绝。如果你愿意接受他——包括他所有的人格状态——你就给了他一份最珍贵的礼物。当你注意到他可能切换了，不要大惊小怪——保持镇定。<b>对所有的人格状态保持同等的尊重。</b>不要只喜欢"其中一个"而忽略其他人。<br><br>
+          <b>2. 不要玩"侦探游戏"：</b>不要去猜"现在是谁在说话"。如果他想告诉你，他会说。如果他不想，也请不要试探。被'鉴定'的感觉会让患者感到不安和不被信任。<br><br>
+          <b>3. 一起做一件日常之事：</b>陪他喝咖啡、散步、看电影——做一些普通朋友会做的事。让他的生活中有一些<b>不受创伤定义的时刻</b>。这种"平常"本身就具有疗愈力量。<br><br>
+          <b>4. 了解触发因素：</b>如果他愿意告诉你，请了解什么情况可能触发痛苦的人格切换或创伤闪回——并在日常交往中尽量避免。
+        </p>
+      </div>
+
+      <div class="relation-card family">
+        <div class="rel-icon">🏠</div>
+        <h4>如果他是你的家人</h4>
+        <p>
+          <b>1. 理解 DID 是一种"生存技能"：</b>不要将 DID 看作可怕或怪异的事物——把它理解为你的家人为了<b>在无法承受的环境中活下来</b>而发展出的机制。这种认知转变可以减少自责（"是我没有教育好他吗？"）和指责。<br><br>
+          <b>2. 支持治疗但不强迫整合：</b>DID 治疗有三大阶段：① 建立安全与稳定；② 处理创伤记忆；③ 促进整合/融合。整个过程可能需要<b>数年甚至更长</b>。有些患者的目标是"协作共处"而非"完全融合"——<b>尊重患者的治疗节奏，也尊重他们对治疗目标的选择</b>。<br><br>
+          <b>3. 对所有人格保持一致性：</b>家庭规则应适用于所有人格状态。如果家庭中不允许大喊大叫，这一规则对所有"人格状态"都适用——不要因为"那是另一个人格"而纵容某些行为。一致的环境本身就是一种<b>安全信号</b>。<br><br>
+          <b>4. 建立危机应急方案：</b>与患者的治疗团队商定——如果在生活中出现严重自伤风险、或某个不稳定的人格状态失控，你应该联系谁、采取什么步骤。
+        </p>
+      </div>
+
+      <div class="relation-card lover">
+        <div class="rel-icon">💛</div>
+        <h4>如果他是你的恋人</h4>
+        <p>
+          <b>1. 真正的问题是：你爱的是谁？</b>当你的伴侣拥有多个人格状态时，你必须认真思考：<b>你是否愿意与他的所有人格建立关系</b>——而不仅仅是其中你"喜欢"的那个？有些人格可能很冷漠，有些可能很孩子气，有些可能充满愤怒。如果你的爱只对"本体"开放而对其他人格关闭，这段关系将充满压力。<br><br>
+          <b>2. 亲密关系中的边界和安全：</b>DID 患者中相当一部分有性虐待史。在亲密关系中，某些触感、姿势或场景可能触发创伤反应。<b>请在任何身体亲密前明确询问并获得同意</b>——即使你们已经是长期伴侣。同时，与治疗师讨论安全的亲密策略。<br><br>
+          <b>3. 向治疗师寻求伴侣咨询：</b>DID 影响的不只是患者一人——它影响着你们两个人。在患者同意的前提下，<b>参加伴侣联合治疗</b>可以帮助你们理解如何共同应对 DID 的挑战。<br><br>
+          <b>4. 你是恋人，不是拯救者：</b>你需要保护自己的心理健康。支持你的伴侣，但不要试图成为他的治疗师。有一个清晰的边界——<b>"我在这里支持你，但我无法独自'修复'你。"</b>
+        </p>
+      </div>
+    </div>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>DID 患者如何自救？——从"幸存"到"整合"的康复之路</h3>
+    <p>
+      以下建议基于 DID 治疗的国际专家共识（International Society for the Study of Trauma and Dissociation, 2011）和康复者的第一人称经验。请注意：<b>这并不是替代专业治疗的方案</b>。DID 是一种需要专业心理治疗（尤其是创伤聚焦的阶段性治疗）的严重障碍。以下策略是专业治疗的补充和支持。
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card v-coping">
+        <h4>📔 第一步：建立内部沟通与记录系统</h4>
+        <p><b>使用共享日志/日记：</b>创建一本所有人格状态都可以访问的笔记本（实体或数字）。每个人都可以写下他们想说的话、他们的感受、他们的需求。这听起来可能有些奇怪——"给自己写便条"——但这对 DID 患者来说是建立<b>内部沟通</b>的第一步。你也可以在手机或电脑上设置共享备忘录。<br><br>
+        <b>创建"内部会议"：</b>在安全的环境中，尝试建立一种"内心对话"——让不同的人格状态以某种方式交流。有些患者使用<b>意象工作</b>（imagery work）——想象一个"内部会议室"，让不同部分在这里坐下来讨论问题。这需要治疗的引导，但你可以在家的安全时间中练习。</p>
+        <span class="tag">认知与行为工具</span>
+      </div>
+      <div class="concept-card v-coping">
+        <h4>🛟 第二步：建立安全和稳定的"锚点"</h4>
+        <p><b>创建一个人人都知道的"安全空间"：</b>在你的家里安排一个<b>能够为所有人格状态所接受的舒适角落</b>——柔软的毯子、舒缓的音乐、熟悉的气味（精油或蜡烛）。当任何一个状态感到过度应激时，让他们知道可以"去那个角落"。<br><br>
+        <b>建立可预测的日常作息：</b>规律的生活节奏——固定的起床、用餐、睡前时间——为 DID 患者提供了<b>稳定的外部框架</b>。当内部世界混乱时，外部世界的可预测性是一种纠偏的力量。<br><br>
+        <b>使用"接地技术"（Grounding Techniques）：</b>当你感到解离（飘浮感、不真实感）时：用力踏地板、摸一面冰冷的墙、闻强烈但安全的气味（如薄荷油）、数房间里所有蓝色的物品——这些"接地"练习能帮你回到当下、回到身体。</p>
+        <span class="tag">安全与稳定</span>
+      </div>
+      <div class="concept-card v-coping">
+        <h4>🗣️ 第三步：找到专业创伤治疗并坚持</h4>
+        <p>DID 的治疗需要专业训练。寻找有<b>创伤治疗和解离障碍治疗经验</b>的心理治疗师或精神科医生。国际创伤与解离研究学会（ISSTD）提供的治疗指南（2011）是这一领域的金标准。<br><br>
+        <b>治疗三阶段：</b><br>
+        ① <b>安全与稳定阶段（可能持续数月甚至1-2年）：</b>建立治疗联盟，学习情绪调节和应对技巧，减少自伤行为，改善内部沟通。<br>
+        ② <b>创伤处理阶段：</b>在建立了足够的安全基础后，逐步、安全地处理创伤记忆。这个阶段需要极大的谨慎——过快过深地触及创伤可能导致代偿失调。<br>
+        ③ <b>整合/融合与康复阶段：</b>人格状态的边界逐渐变得不那么僵化，最终实现更高水平的整合——无论是"协作共处"还是"完全融合"。这需要数年甚至更长的时间。<br><br>
+        <b>药物治疗：</b>目前没有专门针对 DID 的药物，但医生可能会开具药物治疗<b>共病的抑郁、焦虑、或创伤后应激症状</b>。</p>
+        <span class="tag">专业治疗</span>
+      </div>
+      <div class="concept-card v-coping">
+        <h4>🌱 第四步：建立"不完美但可行"的生活</h4>
+        <p><b>接受"整合是一个过程，而非一个时刻"：</b>康复不是某一天"所有的人格都消失，只剩下一个"——它在大多数情况下是一个渐进的、非线性的过程。有些日子你会感觉更碎片化，有些日子你会感觉更完整——这都很正常。<br><br>
+        <b>找到适合你的工作/学习安排：</b>由于 DID 伴随的功能障碍，许多人无法从事朝九晚五的工作。但<b>弹性工作、自由职业、部分兼职</b>——会给你一个维持经济独立和自尊的出口。<br><br>
+        <b>连接同伴支持社群：</b>找到其他 DID 康复者——无论是线上还是线下。同伴支持（peer support）被证明可以显著改善 DID 患者的<b>希望感、归属感和应对能力</b>。没有人比另一个 DID 康复者更能理解你的体验。<br><br>
+        <b>重新定义"完整的我"：</b>最终，DID 的康复不是关于成为"一个完美统一的人"——而是关于<b>成为一个在内部能够协作、在外部能够运作的人</b>。你的不同部分可能永远不会完全融合——但她们可以学会合作，像一支修复后的乐队，共同演奏一首曲子。</p>
+        <span class="tag">长期康复</span>
+      </div>
+    </div>
+
+    <blockquote class="insight">
+      DID 的康复是一种"回家"的过程——回到自己的身体里，回到自己的历史里，回到自己所有被分离出去的部分里。这是一条漫长的路，但每一步都是对创伤的回应：你曾经无法承受，所以你分裂了。而现在——当你有能力的时候——你重新捡起那些碎片，一片一片地，学着让它们共存。<br><br>这不是关于变回你从未有机会成为的那个"完整的人"——而是关于<b>创造一种新的完整</b>。
+      <span class="attribution">——综合自多位 DID 康复者的叙述和 ISSTD 成人 DID 治疗指南（2011）</span>
+    </blockquote>
+  </section>
+
+  <!-- ====== 第四部分：参考文献 ====== -->
+  <section class="ref-section" id="part4">
+    <h2>📚 参考文献与推荐阅读</h2>
+
+    <h3>诊断标准与治疗指南</h3>
+    <div class="ref-item"><span class="ref-num">[1]</span> American Psychiatric Association. (2022). <em>Diagnostic and Statistical Manual of Mental Disorders</em> (5th ed., text rev.). APA Publishing.</div>
+    <div class="ref-item"><span class="ref-num">[2]</span> International Society for the Study of Trauma and Dissociation. (2011). Guidelines for treating dissociative identity disorder in adults, third revision. <em>Journal of Trauma & Dissociation</em>, 12(2), 115–187.</div>
+
+    <h3>流行病学与病程</h3>
+    <div class="ref-item"><span class="ref-num">[3]</span> Putnam, F. W., Guroff, J. J., Silberman, E. K., Barban, L., & Post, R. M. (1986). The clinical phenomenology of multiple personality disorder: Review of 100 recent cases. <em>Journal of Clinical Psychiatry</em>, 47(6), 285–293.</div>
+    <div class="ref-item"><span class="ref-num">[4]</span> Sar, V., Akyuz, G., & Dogan, O. (2007). Prevalence of dissociative disorders among women in the general population. <em>Psychiatry Research</em>, 149(1–3), 169–176.</div>
+    <div class="ref-item"><span class="ref-num">[5]</span> Loewenstein, R. J. (2018). Dissociation debates: Everything you know is wrong. <em>Dialogues in Clinical Neuroscience</em>, 20(3), 229–242.</div>
+
+    <h3>创伤与解离的发育模型</h3>
+    <div class="ref-item"><span class="ref-num">[6]</span> Lyons-Ruth, K., Dutra, L., Schuder, M. R., & Bianchi, I. (2006). From infant attachment disorganization to adult dissociation: Relational adaptations or traumatic experiences? <em>Psychiatric Clinics of North America</em>, 29(1), 63–86.</div>
+    <div class="ref-item"><span class="ref-num">[7]</span> van der Hart, O., Nijenhuis, E. R. S., & Steele, K. (2006). <em>The Haunted Self: Structural Dissociation and the Treatment of Chronic Traumatization</em>. W. W. Norton.</div>
+    <div class="ref-item"><span class="ref-num">[8]</span> Ross, C. A. (1997). <em>Dissociative Identity Disorder: Diagnosis, Clinical Features, and Treatment of Multiple Personality</em>. John Wiley & Sons.</div>
+
+    <h3>创伤与记忆</h3>
+    <div class="ref-item"><span class="ref-num">[9]</span> Brown, D., Scheflin, A. W., & Hammond, D. C. (1998). <em>Memory, Trauma Treatment, and the Law</em>. W. W. Norton.</div>
+    <div class="ref-item"><span class="ref-num">[10]</span> Freyd, J. J. (1996). <em>Betrayal Trauma: The Logic of Forgetting Childhood Abuse</em>. Harvard University Press.</div>
+
+    <h3>共病与鉴别诊断</h3>
+    <div class="ref-item"><span class="ref-num">[11]</span> Foote, B., Smolin, Y., Kaplan, M., Legatt, M. E., & Lipschitz, D. (2006). Prevalence of dissociative disorders in psychiatric outpatients. <em>American Journal of Psychiatry</em>, 163(4), 623–629.</div>
+
+    <h3>著名案例与第一人称叙述</h3>
+    <div class="ref-item"><span class="ref-num">[12]</span> Keyes, D. (1981). <em>The Minds of Billy Milligan</em>. Random House. [中译本：《24个比利》]</div>
+    <div class="ref-item"><span class="ref-num">[13]</span> Noble, K. (2012). <em>All of Me: How I Learned to Live with the Many Personalities Sharing My Body</em>. Chicago Review Press.</div>
+    <div class="ref-item"><span class="ref-num">[14]</span> Baer, R. (2007). <em>Switching Time: A Doctor's Harrowing Story of Treating a Woman with 17 Personalities</em>. Crown.</div>
+
+    <h3>解离与创伤的理论</h3>
+    <div class="ref-item"><span class="ref-num">[15]</span> Nijenhuis, E. R. S., & van der Hart, O. (2011). Dissociation in trauma: A new definition and comparison with previous formulations. <em>Journal of Trauma & Dissociation</em>, 12(4), 416–445.</div>
+    <div class="ref-item"><span class="ref-num">[16]</span> Chu, J. A. (2011). <em>Rebuilding Shattered Lives: Treating Complex PTSD and Dissociative Disorders</em> (2nd ed.). John Wiley & Sons.</div>
+
+    <h3>推荐大众读物</h3>
+    <div class="ref-item"><span class="ref-num">[17]</span> Fisher, J. (2017). <em>Healing the Fragmented Selves of Trauma Survivors: Overcoming Internal Self-Alienation</em>. Routledge.</div>
+    <div class="ref-item"><span class="ref-num">[18]</span> van der Kolk, B. A. (2014). <em>The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma</em>. Viking. [中译本：《身体从未忘记：心理创伤疗愈中的大脑、心智和身体》]</div>
+  </section>
+
+  <!-- ====== 页脚 ====== -->
+  <footer class="site-footer">
+    <div class="footer-name">Jim · BSU 心理学院</div>
+    <div class="footer-affiliation">"人格分裂"真的存在吗？——重新认识解离性身份障碍（DID）</div>
+    <div class="footer-links">
+      <a href="mailto:yyilai49@gmail.com">📧 yyilai49@gmail.com</a>
+      <a href="https://github.com/yyilai49-droid" target="_blank" rel="noopener">🐙 github.com/yyilai49-droid</a>
+      <a href="https://yyilai49-droid.github.io/did/" target="_blank" rel="noopener">🔗 yyilai49-droid.github.io/did/</a>
+      <a href="https://yyilai49-droid.github.io/mental-health-agency/" target="_blank" rel="noopener">📋 第一篇：把主动权还给心理障碍人士</a>
+      <a href="https://yyilai49-droid.github.io/schizophrenia/" target="_blank" rel="noopener">🧠 第二篇：精神分裂症患者眼中的世界</a>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>免责声明：</strong>本站内容仅供教育和科普目的，不构成医疗建议、诊断或治疗推荐。如果你正在经历心理困扰，请寻求合格的精神科医生或心理治疗师的专业帮助。如果你正在经历自伤或自杀危机，请立即拨打当地心理危机干预热线（全国：12320-5）或前往最近医院的急诊科。你值得被帮助。<br>
+      © 2026 Jim. 本页面以 CC BY-NC 4.0 协议共享——欢迎署名转载，但不用于商业目的。
+    </div>
+  </footer>
+
+</main>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="返回顶部">↑</button>
+
+<script>
+(function() {
+  var bar = document.getElementById('readingProgress');
+  function updateProgress() {
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+    bar.style.width = progress + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+})();
+(function() {
+  var btn = document.getElementById('backToTop');
+  function toggleBtn() { btn.classList.toggle('visible', window.scrollY > 500); }
+  window.addEventListener('scroll', toggleBtn, { passive: true });
+  toggleBtn();
+})();
+(function() {
+  var navLinks = document.querySelectorAll('.topbar-nav a');
+  var sections = [];
+  navLinks.forEach(function(link) {
+    var href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      var section = document.getElementById(href.slice(1));
+      if (section) sections.push({ link: link, section: section });
+    }
+  });
+  function updateActiveLink() {
+    var currentId = '', minTop = Infinity;
+    sections.forEach(function(item) {
+      var rect = item.section.getBoundingClientRect();
+      var top = Math.abs(rect.top - 100);
+      if (top < minTop) { minTop = top; currentId = item.section.id; }
+    });
+    navLinks.forEach(function(link) {
+      var href = link.getAttribute('href');
+      link.classList.toggle('active', href === '#' + currentId);
+    });
+  }
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  updateActiveLink();
+})();
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+  anchor.addEventListener('click', function(e) {
+    var targetId = this.getAttribute('href');
+    if (targetId === '#') return;
+    var target = document.querySelector(targetId);
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+
+</body>
+</html>
